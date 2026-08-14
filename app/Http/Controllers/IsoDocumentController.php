@@ -315,6 +315,9 @@ class IsoDocumentController extends Controller
         // Must define search here instead of the extracted method
         $search = $request->query('search');
 
+        // Department filter (code, e.g. "CSD-MCM")
+        $deptFilter = $request->query('dept');
+
         // Start of Calculating Document Counts by status
         $statusCounts = IsoTicket::where('status', '!=', 'pending')
             ->selectRaw('status, SUM(
@@ -350,6 +353,11 @@ class IsoDocumentController extends Controller
             $query->where('status', '!=', 'pending');
         }
 
+        // Apply department filter if provided (matches "(CODE)" in originating_section)
+        if ($deptFilter) {
+            $query->where('originating_section', 'LIKE', "%({$deptFilter})%");
+        }
+
         // Apply search if present
         $this->searchFilter($query, $search);
 
@@ -361,7 +369,10 @@ class IsoDocumentController extends Controller
                         ->orderBy('created_at', 'desc')
                         ->get();
 
-        return view('iso.idc-dashboard', compact('tickets', 'statusFilter', 'search', 'statusCounts'));
+        // All departments for the filter dropdown
+        $departments = \App\Models\Departments::orderBy('code', 'asc')->get();
+
+        return view('iso.idc-dashboard', compact('tickets', 'statusFilter', 'search', 'statusCounts', 'deptFilter', 'departments'));
     }
 
     /**

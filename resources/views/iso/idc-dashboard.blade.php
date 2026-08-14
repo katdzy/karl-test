@@ -62,12 +62,12 @@ function getStatusColor($status){
             <hr class="w-full opacity-100">
             <!-- Search Box  (Same as the one on the document blade) -->
             <div class="w-full px-4 py-3 bg-gray-50 rounded-lg mb-b">
-                <form method="GET" action="{{ route('iso.idc.dashboard') }}" class="flex gap-3 items-center">
+                <form method="GET" action="{{ route('iso.idc.dashboard') }}" class="flex gap-3 items-center flex-wrap">
                     <!-- Preserve status filter -->
                     <input type="hidden" name="status" value="{{ $statusFilter ?? 'submitted_to_idc' }}">
 
                     <!-- Search Input -->
-                    <div class="flex-1">
+                    <div class="flex-1 min-w-[200px]">
                         <input type="text"
                             name="search"
                             value="{{ $search ?? '' }}"
@@ -75,13 +75,26 @@ function getStatusColor($status){
                             class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
                     </div>
 
+                    <!-- Department Filter Dropdown -->
+                    <div class="min-w-[200px]">
+                        <select name="dept"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm bg-white">
+                            <option value="">All Departments</option>
+                            @foreach ($departments as $dept)
+                                <option value="{{ $dept->code }}" {{ ($deptFilter ?? '') === $dept->code ? 'selected' : '' }}>
+                                    ({{ $dept->code }}) {{ $dept->dept }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
                     <!-- Search button -->
                     <button type="submit" class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-2 rounded-lg font-semibold">
                         Search
                     </button>
 
-                    <!-- Clear Button (only show if searching) -->
-                    @if ($search ?? false)
+                    <!-- Clear Button (only show if searching or filtering) -->
+                    @if (($search ?? false) || ($deptFilter ?? false))
                         <a href="{{ route('iso.idc.dashboard', ['status' => $statusFilter ?? 'submitted_to_idc']) }}"
                             class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg font-semibold">
                             Clear
@@ -90,47 +103,56 @@ function getStatusColor($status){
                 </form>
             </div>
 
-            <!-- Search results info -->
-            @if($search ?? false)
+            <!-- Active filter indicators -->
+            @if(($search ?? false) || ($deptFilter ?? false))
                 <div class="w-full px-4 py-2 bg-blue-50 border-l-4 border-blue-500 mb-4">
                     <p class="text-sm text-blue-800">
-                        <strong>Searching for:</strong> "{{ $search }}"
-                        <span class="text-blue-600">({{ count($tickets) }} result{{ count($tickets) != 1 ? 's': '' }} found)</span>
+                        @if($search ?? false)
+                            <strong>Searching for:</strong> "{{ $search }}"
+                        @endif
+                        @if($deptFilter ?? false)
+                            @php
+                                $activeDept = $departments->firstWhere('code', $deptFilter);
+                            @endphp
+                            @if($search ?? false) &nbsp;|&nbsp; @endif
+                            <strong>Department:</strong> ({{ $deptFilter }}) {{ $activeDept?->dept ?? '' }}
+                        @endif
+                        <span class="text-blue-600 ml-2">({{ count($tickets) }} result{{ count($tickets) != 1 ? 's': '' }} found)</span>
                     </p>
                 </div>
             @endif
 
             <!-- Status Tabs -->
             <div class="w-full flex">
-                <a href="{{ route('iso.idc.dashboard', ['status' => 'submitted_to_idc', 'search' => $search ?? null]) }}"
+                <a href="{{ route('iso.idc.dashboard', ['status' => 'submitted_to_idc', 'search' => $search ?? null, 'dept' => $deptFilter ?? null]) }}"
                     class="hover:bg-gray-100 text-gray-400 font-semibold px-8 py-2 {{ ($statusFilter ?? 'submitted_to_idc') === 'submitted_to_idc' ? 'active_link' : '' }}">
                     Submitted to IDC
                     <span class="ml-2 text-xs bg-purple-500 text-white px-2 py-1 rounded-full">
                         {{ $statusCounts['submitted_to_idc'] ?? 0 }} Docs
                     </span>
                 </a>
-                <a href="{{ route('iso.idc.dashboard', ['status' => 'with_qmr', 'search' => $search ?? null]) }}"
+                <a href="{{ route('iso.idc.dashboard', ['status' => 'with_qmr', 'search' => $search ?? null, 'dept' => $deptFilter ?? null]) }}"
                     class="hover:bg-gray-100 text-gray-400 font-semibold px-8 py-2 {{ ($statusFilter ?? 'with_qmr') === 'with_qmr' ? 'active_link' : '' }}">
                     With QMR
                     <span class="ml-2 text-xs bg-purple-500 text-white px-2 py-1 rounded-full">
                         {{ $statusCounts['with_qmr'] ?? 0 }} Docs
                     </span>
                 </a>
-                <a href="{{ route('iso.idc.dashboard', ['status' => 'approved', 'search' => $search ?? null]) }}"
+                <a href="{{ route('iso.idc.dashboard', ['status' => 'approved', 'search' => $search ?? null, 'dept' => $deptFilter ?? null]) }}"
                     class="hover:bg-gray-100 text-gray-400 font-semibold px-8 py-2 {{ ($statusFilter ?? 'approved') === 'approved' ? 'active_link' : '' }}">
                     Approved
                     <span class="ml-2 text-xs bg-purple-500 text-white px-2 py-1 rounded-full">
                         {{ $statusCounts['approved'] ?? 0 }} Docs
                     </span>
                 </a>
-                <a href="{{ route('iso.idc.dashboard', ['status' => 'on_hold', 'search' => $search ?? null]) }}"
+                <a href="{{ route('iso.idc.dashboard', ['status' => 'on_hold', 'search' => $search ?? null, 'dept' => $deptFilter ?? null]) }}"
                     class="hover:bg-gray-100 text-gray-400 font-semibold px-8 py-2 {{ ($statusFilter ?? 'on_hold') === 'on_hold' ? 'active_link' : '' }}">
                     On Hold
                     <span class="ml-2 text-xs bg-purple-500 text-white px-2 py-1 rounded-full">
                         {{ $statusCounts['on_hold'] ?? 0 }} Docs
                     </span>
                 </a>
-                <a href="{{ route('iso.idc.dashboard', ['status' => 'all', 'search' => $search ?? null]) }}"
+                <a href="{{ route('iso.idc.dashboard', ['status' => 'all', 'search' => $search ?? null, 'dept' => $deptFilter ?? null]) }}"
                     class="hover:bg-gray-100 text-gray-400 font-semibold px-8 py-2 {{ ($statusFilter ?? 'all') === 'all' ? 'active_link' : '' }}">
                     All Tickets
                     <span class="ml-2 text-xs bg-purple-500 text-white px-2 py-1 rounded-full">

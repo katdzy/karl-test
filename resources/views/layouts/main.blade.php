@@ -190,16 +190,16 @@
                         
                         <!-- Main Navigation -->
                         <div class="hidden md:flex items-center space-x-1 main-navigation">
-                            <a href="/" class="nav-link {{ Request::is('/') ? 'active' : '' }} px-4 py-2 rounded-lg text-sm font-medium text-red-900 hover:bg-red-50 transition-all duration-200">
+                        <a href="/" class="nav-link {{ Request::is('/') ? 'active' : '' }} px-4 py-2 rounded-lg text-base font-medium text-red-900 hover:bg-red-50 transition-all duration-200">
                                 Home
                             </a>
-                            <a href="{{ route('sharepoint.public') }}" class="nav-link {{ Request::is('sharepoint*') ? 'active' : '' }} px-4 py-2 rounded-lg text-sm font-medium text-red-900 hover:bg-red-50 transition-all duration-200">
+                            <a href="{{ route('sharepoint.public') }}" class="nav-link {{ Request::is('sharepoint*') ? 'active' : '' }} px-4 py-2 rounded-lg text-base font-medium text-red-900 hover:bg-red-50 transition-all duration-200">
                                 SharePoint Sites
                             </a>
-                            <a href="{{ route('orgchart') }}" class="nav-link {{ Request::is('org-chart*') ? 'active' : '' }} px-4 py-2 rounded-lg text-sm font-medium text-red-900 hover:bg-red-50 transition-all duration-200">
+                            <a href="{{ route('orgchart') }}" class="nav-link {{ Request::is('org-chart*') ? 'active' : '' }} px-4 py-2 rounded-lg text-base font-medium text-red-900 hover:bg-red-50 transition-all duration-200">
                                 Organizational Chart
                             </a>
-                            <a href="{{ route('information-hub.public') }}" class="nav-link {{ Request::is('information-hub*') ? 'active' : '' }} px-4 py-2 rounded-lg text-sm font-medium text-red-900 hover:bg-red-50 transition-all duration-200">
+                            <a href="{{ route('information-hub.public') }}" class="nav-link {{ Request::is('information-hub*') ? 'active' : '' }} px-4 py-2 rounded-lg text-base font-medium text-red-900 hover:bg-red-50 transition-all duration-200">
                                 Information Hub
                             </a>
                         </div>
@@ -208,7 +208,7 @@
                     <!-- Right Side Actions -->
                     <div class="flex items-center space-x-3">
                         <!-- User Menu / Login -->
-                        <a href="{{ route('login') }}" class="bg-red-700 hover:bg-red-800 text-white px-3 py-2 md:px-4 rounded-lg text-xs md:text-sm font-medium transition-all duration-200 shadow-sm hover:shadow-md">
+                        <a href="{{ route('login') }}" class="bg-red-700 hover:bg-red-800 text-white px-3 py-2 md:px-4 rounded-lg text-sm md:text-base font-medium transition-all duration-200 shadow-sm hover:shadow-md">
                             <span class="hidden sm:inline">Login</span><span class="sm:hidden">Login</span>
                         </a>
                         

@@ -15,6 +15,9 @@
                 <span class="text-gray-400 text-[0.8rem]"> Last Updated: {{$u_at}}</span>
         
                 <div class="w-full flex justify-center my-4 gap-2">
+                    <a href="{{ route('admin.dept.create') }}" class="flex justify-center items-center bg-red-900 hover:bg-red-700 text-white px-12 py-2 gap-4">
+                        <span>+ Add Department</span>
+                    </a>
                     <a href="{{ route('admin.registry.dept.edit.all') }}" class="relative flex justify-center items-center bg-gray-500 hover:bg-gray-600 text-white px-12 py-2 gap-4" id="btn">
                         <img src="{{ asset('images/icons/upload_csv.png') }}" class="w-[25px] h-[25px]" alt="">
                         <span>Update Records</span>
@@ -71,27 +74,6 @@
 </style> 
 
 <script>
-    // Toggle function (if used elsewhere)
-    function showToggle(){ 
-        let dp = document.getElementById('dp'); 
-        if(dp.classList.contains('hide')) { 
-            dp.classList.remove('hide'); 
-            dp.classList.add('show');
-        } else { 
-            dp.classList.add('hide'); 
-            dp.classList.remove('show');
-        }
-    }
-
-    let dp = document.getElementById('dp'); 
-    let btn = document.getElementById('btn');
-    document.body.addEventListener("click", (event) => { 
-        if(!dp.contains(event.target) && !btn.contains(event.target)) { 
-            dp.classList.add('hide');
-            dp.classList.remove('show');
-        }
-    }); 
-
     let debounceTimer;
     document.getElementById('search').addEventListener('input', function() {
         let searchQuery = this.value;

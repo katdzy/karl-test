@@ -6,8 +6,15 @@
 
 
 
+html {
+    font-size: 17px; /* Baseline bump for older-user readability; all rem units scale up */
+}
+
 body { 
-    font-family: 'Poppins', sans-serif
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;       /* inherits 17px from html */
+    line-height: 1.65;     /* extra line-height for easier reading */
+    letter-spacing: 0.01em;
 }
 
 .font-thin {

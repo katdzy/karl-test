@@ -24,7 +24,7 @@ class InformationHubController extends Controller
         // Manually append Policies category for public home index view
         $categories[] = 'Policies';
 
-        $policies = \App\Models\Policy::where('status', 'Active')->orderBy('title', 'asc')->get()->groupBy('category')->sortKeys(SORT_NATURAL | SORT_FLAG_CASE);
+        $policies = \App\Models\Policy::with('category')->where('status', 'Active')->orderBy('title', 'asc')->get()->groupBy(fn($p) => $p->category?->name ?? 'Uncategorized')->sortKeys(SORT_NATURAL | SORT_FLAG_CASE);
 
         return view('home.information-hub-home', [
             'categories' => $categories,
@@ -49,7 +49,7 @@ class InformationHubController extends Controller
             $linksByCategory[$cat] = $allLinks->where('category', $cat)->groupBy('sub_category');
         }
 
-        $policies = \App\Models\Policy::where('status', 'Active')->orderBy('title', 'asc')->get()->groupBy('category')->sortKeys(SORT_NATURAL | SORT_FLAG_CASE);
+        $policies = \App\Models\Policy::with('category')->where('status', 'Active')->orderBy('title', 'asc')->get()->groupBy(fn($p) => $p->category?->name ?? 'Uncategorized')->sortKeys(SORT_NATURAL | SORT_FLAG_CASE);
 
         return view('information-hub.information-hub-dashboard', [
             'category' => $category,

@@ -27,14 +27,19 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                                 </svg>
                             </button>
-                            <div id="adminDropdownMenu" class="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 hidden z-20">
+                        <div id="adminDropdownMenu" class="origin-top-right absolute right-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 hidden z-20">
                                 <div class="py-1">
-                                    <div class="px-4 py-1 text-xs font-semibold text-gray-400 uppercase tracking-wider">Links</div>
-                                    <a href="{{ route('information-hub.add') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Add Link</a>
-                                    <a href="{{ route('information-hub.edit-list') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Edit Link</a>
-                                    <a href="{{ route('information-hub.edit-list') }}" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50">Delete Link</a>
-                                    <div class="border-t border-gray-100 my-1"></div>
-                                    <a href="{{ route('iso.management.policies.index') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 font-semibold text-red-900">Manage Policies</a>
+                                    {{-- Links section (shown for all non-Policies tabs) --}}
+                                    <div id="dropdown-links-section">
+                                        <div class="px-4 py-1 text-xs font-semibold text-gray-400 uppercase tracking-wider">Links</div>
+                                        <a id="dropdown-add-link-btn" href="{{ route('information-hub.add') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Add Link</a>
+                                        <a id="dropdown-edit-link-btn" href="{{ route('information-hub.edit-list') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Edit Link</a>
+                                        <a id="dropdown-delete-link-btn" href="{{ route('information-hub.edit-list') }}" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50">Delete Link</a>
+                                    </div>
+                                    {{-- Policies section (shown only on Policies tab) --}}
+                                    <div id="dropdown-policies-section" class="hidden">
+                                        <a href="{{ route('iso.management.policies.index') }}" class="block px-4 py-2 text-sm font-semibold text-red-900 hover:bg-gray-100">Manage Policies</a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -318,6 +323,9 @@
                         <p class="text-xs text-gray-400 mb-5 uppercase tracking-widest font-semibold">Browse by Category</p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
                             @foreach ($policies as $subCategory => $subCatPolicies)
+                                @if(empty($subCategory))
+                                    @continue
+                                @endif
                                 @php
                                     $categoryIcons = [
                                         'academic'   => 'bi-book-half',
@@ -364,7 +372,7 @@
                                     }
 
                                     $count = count($subCatPolicies);
-                                    $label = $subCategory ?: 'General';
+                                    $label = $subCategory;
                                 @endphp
                                 <button type="button"
                                     class="policy-category-card group relative overflow-hidden rounded-3xl text-left transition-all duration-300 focus:outline-none"
@@ -936,9 +944,34 @@
                 
                 // Activate the clicked tab
                 btn.classList.add('active');
-                const targetTab = document.getElementById(btn.getAttribute('data-tab'));
+                const targetTabId = btn.getAttribute('data-tab');
+                const targetTab = document.getElementById(targetTabId);
                 if (targetTab) {
                     targetTab.classList.remove('hidden');
+                }
+
+                // Update Options dropdown based on active tab
+                const linksSection = document.getElementById('dropdown-links-section');
+                const policiesSection = document.getElementById('dropdown-policies-section');
+                if (linksSection && policiesSection) {
+                    if (targetTabId === 'tab-policies') {
+                        // On Policies tab: show Manage Policies, hide Link options
+                        linksSection.classList.add('hidden');
+                        policiesSection.classList.remove('hidden');
+                    } else {
+                        // On any link tab: show Link options, hide Manage Policies
+                        linksSection.classList.remove('hidden');
+                        policiesSection.classList.add('hidden');
+
+                        // Update Add/Edit/Delete link URLs with the active category
+                        const categoryName = btn.textContent.trim();
+                        const addBtn   = document.getElementById('dropdown-add-link-btn');
+                        const editBtn  = document.getElementById('dropdown-edit-link-btn');
+                        const deleteBtn = document.getElementById('dropdown-delete-link-btn');
+                        if (addBtn)    addBtn.href    = `{{ route('information-hub.add') }}?category=${encodeURIComponent(categoryName)}`;
+                        if (editBtn)   editBtn.href   = `{{ route('information-hub.edit-list') }}?category=${encodeURIComponent(categoryName)}`;
+                        if (deleteBtn) deleteBtn.href = `{{ route('information-hub.edit-list') }}?category=${encodeURIComponent(categoryName)}`;
+                    }
                 }
             });
         });

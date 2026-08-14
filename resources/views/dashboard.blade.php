@@ -52,29 +52,6 @@
                     title="Manage Employees"
                 />
 
-                <x-navigation.nav-card 
-                    route="construction" 
-                    icon="images/icons/nav/scholarships.svg" 
-                    title="Scholarships and Grants" 
-                />
-
-                <x-navigation.nav-card 
-                    route="construction" 
-                    icon="images/icons/nav/outreach.svg" 
-                    title="Outreach Programs" 
-                />
-
-                <x-navigation.nav-card 
-                    route="construction" 
-                    icon="images/icons/nav/accreditation.svg" 
-                    title="Accreditations" 
-                />
-
-                <x-navigation.nav-card 
-                    route="construction" 
-                    icon="images/icons/nav/research.svg" 
-                    title="Research" 
-                />
 
                 <x-navigation.nav-card 
                     route="admin.prc" 

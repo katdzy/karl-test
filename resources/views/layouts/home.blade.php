@@ -72,16 +72,17 @@
 
         .nav-link {
             transition: all 0.2s ease;
-            color: #111827; /* dark gray */
+            color: #70121D;
         }
         .nav-link:hover {
-            color: #70121D; /* HAU Red */
+            color: #9b1a28;
+            background: rgba(112, 18, 29, 0.08);
         }
         .active-nav-link {
-            background: rgba(255, 255, 255, 0.85) !important;
+            background: transparent !important;
             color: #70121D !important;
-            font-weight: 700 !important;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+            font-weight: 600 !important;
+            box-shadow: none !important;
         }
         
         /* Golden Gradient Button */
@@ -185,16 +186,16 @@
                 
                 <!-- Center: Navigation Links -->
                 <div class="hidden md:flex items-center space-x-6">
-                    <a href="/" class="nav-link px-3 py-2 rounded-md text-[15px] font-medium {{ Request::is('/') ? 'active-nav-link' : '' }}">
+                    <a href="/" class="nav-link px-3 py-2 rounded-md text-[17px] font-medium {{ Request::is('/') ? 'active-nav-link' : '' }}">
                         Home
                     </a>
-                    <a href="{{ route('sharepoint.public') }}" class="nav-link px-3 py-2 rounded-md text-[15px] font-medium {{ Request::is('sharepoint*') ? 'active-nav-link' : '' }}">
+                    <a href="{{ route('sharepoint.public') }}" class="nav-link px-3 py-2 rounded-md text-[17px] font-medium {{ Request::is('sharepoint*') ? 'active-nav-link' : '' }}">
                         SharePoint Sites
                     </a>
-                    <a href="{{ route('orgchart') }}" class="nav-link px-3 py-2 rounded-md text-[15px] font-medium {{ Request::is('org-chart*') ? 'active-nav-link' : '' }}">
+                    <a href="{{ route('orgchart') }}" class="nav-link px-3 py-2 rounded-md text-[17px] font-medium {{ Request::is('org-chart*') ? 'active-nav-link' : '' }}">
                         Organizational Chart
                     </a>
-                    <a href="{{ route('information-hub.public') }}" class="nav-link px-3 py-2 rounded-md text-[15px] font-medium {{ Request::is('information-hub*') ? 'active-nav-link' : '' }}">
+                    <a href="{{ route('information-hub.public') }}" class="nav-link px-3 py-2 rounded-md text-[17px] font-medium {{ Request::is('information-hub*') ? 'active-nav-link' : '' }}">
                         Information Hub
                     </a>
                 </div>
@@ -250,7 +251,7 @@
                             loading="lazy"
                             style="height: 44px; max-width: 220px; object-fit: contain;">
                         <div class="hidden md:block" style="width: 1px; height: 32px; background: rgba(255,255,255,0.2);"></div>
-                        <p style="font-size: 0.72rem; color: rgba(255,255,255,0.55); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; text-align: center;">
+                        <p style="font-size: 0.85rem; color: rgba(255,255,255,0.6); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; text-align: center;">
                             Office of Institutional Effectiveness
                         </p>
                     </div>
@@ -258,22 +259,22 @@
                     <!-- Center: Nav links -->
                     <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0.5rem 0;">
                         <a href="{{ route('sharepoint.public') }}"
-                            style="font-size:0.8rem; color:rgba(255,255,255,0.7); text-decoration:none; font-weight:500; transition:color 0.2s; margin-right:1.5rem;"
+                            style="font-size:0.9rem; color:rgba(255,255,255,0.7); text-decoration:none; font-weight:500; transition:color 0.2s; margin-right:1.5rem;"
                             onmouseover="this.style.color='#d4af37';" onmouseout="this.style.color='rgba(255,255,255,0.7)';">
                             SharePoint Sites
                         </a>
                         <a href="{{ route('orgchart') }}"
-                            style="font-size:0.8rem; color:rgba(255,255,255,0.7); text-decoration:none; font-weight:500; transition:color 0.2s; margin-right:1.5rem;"
+                            style="font-size:0.9rem; color:rgba(255,255,255,0.7); text-decoration:none; font-weight:500; transition:color 0.2s; margin-right:1.5rem;"
                             onmouseover="this.style.color='#d4af37';" onmouseout="this.style.color='rgba(255,255,255,0.7)';">
                             Organizational Chart
                         </a>
                         <a href="{{ route('information-hub.public') }}"
-                            style="font-size:0.8rem; color:rgba(255,255,255,0.7); text-decoration:none; font-weight:500; transition:color 0.2s; margin-right:1.5rem;"
+                            style="font-size:0.9rem; color:rgba(255,255,255,0.7); text-decoration:none; font-weight:500; transition:color 0.2s; margin-right:1.5rem;"
                             onmouseover="this.style.color='#d4af37';" onmouseout="this.style.color='rgba(255,255,255,0.7)';">
                             Information Hub
                         </a>
                         <a href="{{ route('login') }}"
-                            style="font-size:0.8rem; color:rgba(255,255,255,0.7); text-decoration:none; font-weight:500; transition:color 0.2s;"
+                            style="font-size:0.9rem; color:rgba(255,255,255,0.7); text-decoration:none; font-weight:500; transition:color 0.2s;"
                             onmouseover="this.style.color='#d4af37';" onmouseout="this.style.color='rgba(255,255,255,0.7)';">
                             Login
                         </a>
@@ -286,10 +287,10 @@
 
                 <!-- Bottom: Copyright -->
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-2">
-                    <p style="font-size: 0.72rem; color: rgba(255,255,255,0.45);">
+                    <p style="font-size: 0.85rem; color: rgba(255,255,255,0.5);">
                         &copy; {{ date('Y') }} Holy Angel University &mdash; Office of Institutional Effectiveness. All rights reserved.
                     </p>
-                    <p style="font-size: 0.72rem; color: rgba(255,255,255,0.3);">
+                    <p style="font-size: 0.85rem; color: rgba(255,255,255,0.35);">
                         HAU-OIE Portal
                     </p>
                 </div>

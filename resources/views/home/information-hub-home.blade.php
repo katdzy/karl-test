@@ -82,6 +82,9 @@
                                 <p class="text-xs text-gray-400 mb-5 uppercase tracking-widest font-semibold">Browse by Category</p>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 animate-fade-in">
                                     @foreach ($policies as $categoryName => $catPolicies)
+                                        @if(empty($categoryName))
+                                            @continue
+                                        @endif
                                         @php
                                             $categoryIcons = [
                                                 'academic'   => 'fa-book-open',
@@ -128,7 +131,7 @@
                                             }
 
                                             $count = count($catPolicies);
-                                            $label = $categoryName ?: 'General';
+                                            $label = $categoryName;
 
                                             $searchHaystack = strtolower($label);
                                             foreach ($catPolicies as $p) {

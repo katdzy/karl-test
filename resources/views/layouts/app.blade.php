@@ -32,7 +32,7 @@
             /* Responsive font size for medium viewports */
             @media (max-width: 820px) {
                 body {
-                    font-size: 0.7rem;
+                    font-size: 0.95rem; /* was 0.7rem — too small for older users */
                 }
             }
 
@@ -96,8 +96,8 @@
             }
 
             .logged-user h3 {
-                line-height: 20px;
-                font-size: 15px;
+                line-height: 22px;
+                font-size: 16px;   /* was 15px */
                 color: #100F0D;
                 font-weight: 700;
             }
@@ -105,8 +105,8 @@
             .logged-user h4 {
                 opacity: 50%;
                 color: #100F0D;
-                font-size: 13px;
-                line-height: 10px;
+                font-size: 14px;   /* was 13px */
+                line-height: 12px;
             }
 
             /* Dropdown styling */

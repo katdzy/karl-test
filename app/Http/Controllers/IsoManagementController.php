@@ -274,6 +274,7 @@ class IsoManagementController extends Controller
         \App\Models\Departments::create([
             'code' => strtoupper(trim($request->code)),
             'dept' => trim($request->dept),
+            'logo' => '',
         ]);
 
         return redirect()->route('iso.management.departments.index')

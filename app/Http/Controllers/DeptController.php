@@ -333,6 +333,10 @@ class DeptController extends Controller
         return response()->download($path);
     }
 
+    public function create_dept() {
+        return view('admin.config.dept.create');
+    }
+
     public function store_dept(Request $request) { 
         $request->validate([ 
             'code'=> 'required|string|unique:departments,code',
